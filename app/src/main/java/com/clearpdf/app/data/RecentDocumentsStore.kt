@@ -1,6 +1,7 @@
 package com.clearpdf.app.data
 
 import android.content.Context
+import com.clearpdf.app.domain.DocumentType
 import com.clearpdf.app.domain.RecentDocument
 import org.json.JSONArray
 import org.json.JSONObject
@@ -20,6 +21,7 @@ object RecentDocumentsCodec {
                 .put("pageCount", doc.pageCount)
                 .put("openedAt", doc.lastOpenedAt)
                 .put("persistable", doc.hasPersistablePermission)
+                .put("docType", doc.docType.name)
             array.put(obj)
         }
         return array.toString()
@@ -34,15 +36,20 @@ object RecentDocumentsCodec {
                 val obj = array.optJSONObject(i) ?: continue
                 val uri = obj.optString("uri")
                 if (uri.isBlank()) continue
+                val name = obj.optString("name", "Document.pdf")
                 list.add(
                     RecentDocument(
                         uriString = uri,
-                        displayName = obj.optString("name", "Document.pdf"),
+                        displayName = name,
                         fileSizeBytes = obj.optLong("size", 0L),
                         lastPage = obj.optInt("lastPage", 0).coerceAtLeast(0),
                         pageCount = obj.optInt("pageCount", 0).coerceAtLeast(0),
                         lastOpenedAt = obj.optLong("openedAt", 0L),
-                        hasPersistablePermission = obj.optBoolean("persistable", false)
+                        hasPersistablePermission = obj.optBoolean("persistable", false),
+                        docType = DocumentType.fromStoredName(
+                            obj.optString("docType", ""),
+                            fallbackFileName = name
+                        )
                     )
                 )
             }

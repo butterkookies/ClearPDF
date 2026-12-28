@@ -1,5 +1,6 @@
 package com.clearpdf.app.data
 
+import com.clearpdf.app.domain.DocumentType
 import com.clearpdf.app.domain.RecentDocument
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -77,5 +78,21 @@ class RecentDocumentsStoreTest {
         assertTrue(RecentDocumentsCodec.decodeRecents("not json").isEmpty())
         assertTrue(RecentDocumentsCodec.decodeRecents(null).isEmpty())
         assertTrue(RecentDocumentsCodec.decodeProgress("{broken").isEmpty())
+    }
+
+    @Test
+    fun encodeDecodePreservesDocTypeAndSupportsLegacyEntries() {
+        val docs = listOf(
+            RecentDocument("content://1", "deck.pptx", 5000L, 2, 10, 3000L, true, DocumentType.PPTX),
+            RecentDocument("content://2", "brief.docx", 3000L, 0, 0, 2000L, true, DocumentType.DOCX)
+        )
+        val decoded = RecentDocumentsCodec.decodeRecents(RecentDocumentsCodec.encodeRecents(docs))
+        assertEquals(DocumentType.PPTX, decoded[0].docType)
+        assertEquals(DocumentType.DOCX, decoded[1].docType)
+
+        val legacyJson = """[{"uri":"content://old","name":"legacy.pdf","size":100,"lastPage":1,"pageCount":5,"openedAt":1000,"persistable":true}]"""
+        val legacy = RecentDocumentsCodec.decodeRecents(legacyJson)
+        assertEquals(1, legacy.size)
+        assertEquals(DocumentType.PDF, legacy[0].docType)
     }
 }

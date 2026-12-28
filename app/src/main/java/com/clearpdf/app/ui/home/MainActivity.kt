@@ -3,6 +3,7 @@ package com.clearpdf.app.ui.home
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,8 +14,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.clearpdf.app.R
 import com.clearpdf.app.data.RecentDocumentsStore
 import com.clearpdf.app.databinding.ActivityMainBinding
+import com.clearpdf.app.domain.DocumentType
 import com.clearpdf.app.domain.RecentDocument
 import com.clearpdf.app.ui.common.UpdatePromptController
+import com.clearpdf.app.ui.office.OfficeViewerActivity
 import com.clearpdf.app.ui.viewer.PdfViewerActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -35,7 +38,7 @@ class MainActivity : AppCompatActivity() {
                 )
             } catch (_: SecurityException) {
             }
-            launchViewer(uri)
+            launchViewer(uri, detectDocumentType(uri))
         }
     }
 
@@ -59,7 +62,7 @@ class MainActivity : AppCompatActivity() {
         binding.rvRecents.adapter = adapter
 
         binding.fabOpenPdf.setOnClickListener {
-            openDocumentLauncher.launch(arrayOf("application/pdf"))
+            openDocumentLauncher.launch(DocumentType.ALL_SUPPORTED_MIME_TYPES)
         }
 
         binding.btnClearRecents.setOnClickListener {
@@ -137,11 +140,34 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        launchViewer(uri)
+        launchViewer(uri, doc.docType)
     }
 
-    private fun launchViewer(uri: Uri) {
-        val intent = Intent(this, PdfViewerActivity::class.java).apply {
+    private fun detectDocumentType(uri: Uri): DocumentType {
+        val mime = try {
+            contentResolver.getType(uri)
+        } catch (_: Exception) {
+            null
+        }
+        var displayName: String? = null
+        try {
+            contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) {
+                    val idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (idx >= 0 && !c.isNull(idx)) displayName = c.getString(idx)
+                }
+            }
+        } catch (_: Exception) {
+        }
+        return DocumentType.fromMimeAndName(mime, displayName ?: uri.lastPathSegment) ?: DocumentType.PDF
+    }
+
+    private fun launchViewer(uri: Uri, docType: DocumentType) {
+        val target = when (docType) {
+            DocumentType.PDF -> PdfViewerActivity::class.java
+            DocumentType.DOCX, DocumentType.PPTX -> OfficeViewerActivity::class.java
+        }
+        val intent = Intent(this, target).apply {
             data = uri
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             putExtra(PdfViewerActivity.EXTRA_FROM_HOME, true)

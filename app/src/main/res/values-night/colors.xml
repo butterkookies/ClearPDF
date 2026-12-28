@@ -13,6 +13,10 @@
     <color name="icon_tint">#E4E7ED</color>
     <color name="pdf_badge_bg">#2E2121</color>
     <color name="pdf_badge_fg">#E07D75</color>
+    <color name="docx_badge_bg">#1E2833</color>
+    <color name="docx_badge_fg">#7AAEE0</color>
+    <color name="pptx_badge_bg">#30241D</color>
+    <color name="pptx_badge_fg">#E3946B</color>
     <color name="page_pill_bg">#272B32</color>
     <color name="page_shadow_tint">#40000000</color>
     <color name="scrubber_inactive">#3A3F47</color>

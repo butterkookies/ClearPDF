@@ -7,7 +7,8 @@ data class RecentDocument(
     val lastPage: Int,
     val pageCount: Int,
     val lastOpenedAt: Long,
-    val hasPersistablePermission: Boolean
+    val hasPersistablePermission: Boolean,
+    val docType: DocumentType = DocumentType.PDF
 ) {
     fun fingerprintKey(): String = fingerprint(displayName, fileSizeBytes)
 

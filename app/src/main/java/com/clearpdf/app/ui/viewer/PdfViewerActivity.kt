@@ -29,8 +29,10 @@ import com.clearpdf.app.data.PdfDocumentHandle
 import com.clearpdf.app.data.PdfDocumentRepository
 import com.clearpdf.app.data.RecentDocumentsStore
 import com.clearpdf.app.databinding.ActivityPdfViewerBinding
+import com.clearpdf.app.domain.DocumentType
 import com.clearpdf.app.domain.RecentDocument
 import com.clearpdf.app.ui.common.UpdatePromptController
+import com.clearpdf.app.ui.office.OfficeViewerActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -65,7 +67,22 @@ class PdfViewerActivity : AppCompatActivity() {
                 )
             } catch (_: SecurityException) {
             }
-            loadDocument(uri)
+            val mime = try {
+                contentResolver.getType(uri)
+            } catch (_: Exception) {
+                null
+            }
+            val type = DocumentType.fromMimeAndName(mime, uri.lastPathSegment)
+            if (type == DocumentType.DOCX || type == DocumentType.PPTX) {
+                val intent = Intent(this, OfficeViewerActivity::class.java).apply {
+                    data = uri
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                startActivity(intent)
+                finish()
+            } else {
+                loadDocument(uri)
+            }
         }
     }
 
@@ -106,7 +123,22 @@ class PdfViewerActivity : AppCompatActivity() {
         setIntent(intent)
         val uri = extractUriFromIntent(intent)
         if (uri != null) {
-            loadDocument(uri)
+            val mime = try {
+                contentResolver.getType(uri)
+            } catch (_: Exception) {
+                null
+            }
+            val type = DocumentType.fromMimeAndName(mime, uri.lastPathSegment)
+            if (type == DocumentType.DOCX || type == DocumentType.PPTX) {
+                val intent = Intent(this, OfficeViewerActivity::class.java).apply {
+                    data = uri
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                startActivity(intent)
+                finish()
+            } else {
+                loadDocument(uri)
+            }
         }
     }
 
@@ -149,7 +181,7 @@ class PdfViewerActivity : AppCompatActivity() {
         }
 
         binding.btnOpenAnother.setOnClickListener {
-            openAnotherLauncher.launch(arrayOf("application/pdf"))
+            openAnotherLauncher.launch(DocumentType.ALL_SUPPORTED_MIME_TYPES)
         }
 
         binding.tvPagePill.setOnClickListener {

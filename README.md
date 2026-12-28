@@ -1,21 +1,20 @@
 # ClearPDF
 
-A minimal, offline, ad-free Android PDF viewer built with Kotlin and Android's native `PdfRenderer`.
+A minimal, offline-first, ad-free Android document viewer for **PDF**, **DOCX**, and **PPTX** files.
 
 ## Why ClearPDF?
-- **Zero ads, zero tracking, zero storage permissions** — opens PDFs via Android's Storage Access Framework (`OpenDocument`) and system intents (`ACTION_VIEW` for `application/pdf` and `.pdf` `application/octet-stream`, plus `ACTION_SEND`).
-- **Opens downloaded PDFs directly** — registers as a system handler for `application/pdf` (`ACTION_VIEW` & `ACTION_SEND`) from Files, Downloads, browsers, mail, and chat apps.
+- **Zero ads, zero tracking, zero storage permissions** — opens PDF, DOCX, and PPTX files via Android's Storage Access Framework (`OpenDocument`) and system intents (`ACTION_VIEW` & `ACTION_SEND`).
 - **Built-in update notifications** — silently checks GitHub Releases once per app launch (using `INTERNET` solely for HTTPS checks against `api.github.com`) and shows a clean popup when a newer release APK is available, with **Download APK**, **Later**, and **Skip version** options.
-- **Lightweight APK** — uses Android's built-in `PdfRenderer` instead of bundling multi-megabyte native PDF engines.
-- **Fast, focused reading** — smooth vertical scrolling, pinch-to-zoom & double-tap zoom with crisp tiled re-rendering, page scrubber, tap-to-jump page dialog, night reading mode, print, share, and automatic resume-from-last-page.
+- **Lightweight APK** — uses Android's built-in `PdfRenderer` for PDFs and zero-dependency OOXML parsers (`ZipInputStream` + sandboxed offline `WebView`) for `.docx` and `.pptx` files.
+- **Fast, focused reading** — smooth scrolling, pinch/double-tap zoom, page/slide scrubber, jump-to-page/slide dialog, night reading mode, print, share, and automatic resume-from-last-page/slide.
 
 ## Install the APK
 - **Latest release**: https://github.com/butterkookies/ClearPDF/releases/latest
-- **Direct download (v1.1.0)**: https://github.com/butterkookies/ClearPDF/releases/download/v1.1.0/ClearPDF-v1.1.0.apk
+- **Direct download (v1.2.0)**: https://github.com/butterkookies/ClearPDF/releases/download/v1.2.0/ClearPDF-v1.2.0.apk
 
-1. Download **ClearPDF-v1.1.0.apk** onto your Android phone (Android 8.0 / API 26+).
+1. Download **ClearPDF-v1.2.0.apk** onto your Android phone (Android 8.0 / API 26+).
 2. Tap the APK to install (allow **Install unknown apps** if prompted).
-3. Open any downloaded PDF and choose **ClearPDF** → **Always** (optional).
+3. Open any downloaded PDF, DOCX, or PPTX and choose **ClearPDF** → **Always** (optional).
 
 ## Build from Source
 Requires JDK 17+ and Android SDK Platform 35.
@@ -41,9 +40,9 @@ keyPassword=YOUR_KEY_PASSWORD
 Alternatively, pass `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` as environment variables (used by `.github/workflows/build-apk.yml`).
 
 ## Architecture
-- `domain/` — pure Kotlin math and models (`ZoomMath`, `PdfRenderSizing`, `RecentDocument`), covered by JVM unit tests.
-- `data/` — `PdfDocumentRepository` (direct `ParcelFileDescriptor` + seekable cache fallback for pipes), `PdfDocumentHandle` (mutex-serialized `ARGB_8888` rendering), `PageBitmapCache` (heap-aware LRU cache), and `RecentDocumentsStore` (SharedPreferences + JSON codec).
-- `ui/` — `MainActivity` (SAF picker + recent files), `PdfViewerActivity` (edge-to-edge reader, HUD toggle, jump-to-page, share, print, night mode), `ZoomablePdfRecyclerView`, `PdfPageAdapter`, and `PdfUriPrintAdapter`.
+- `domain/` — pure Kotlin math, OOXML parsers (`OoxmlArchive`, `DocxParser`, `PptxParser`), `DocumentType`, `ReleaseUpdate`, and `RecentDocument`, covered by JVM unit tests.
+- `data/` — `PdfDocumentRepository`, `PdfDocumentHandle`, `OfficeDocumentRepository`, `PageBitmapCache`, `UpdateChecker`, and `RecentDocumentsStore`.
+- `ui/` — `MainActivity` (SAF picker + recent files), `PdfViewerActivity` (PDF reader), `OfficeViewerActivity` (sandboxed offline DOCX/PPTX reader), `UpdatePromptController`, `ZoomablePdfRecyclerView`, `PdfPageAdapter`, and `PdfUriPrintAdapter`.
 
 ## Scalability Notes
 - Encrypted PDFs are supported natively on Android 15+ (API 35+) via `android.graphics.pdf.LoadParams`.
