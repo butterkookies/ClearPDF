@@ -30,6 +30,7 @@ import com.clearpdf.app.data.PdfDocumentRepository
 import com.clearpdf.app.data.RecentDocumentsStore
 import com.clearpdf.app.databinding.ActivityPdfViewerBinding
 import com.clearpdf.app.domain.RecentDocument
+import com.clearpdf.app.ui.common.UpdatePromptController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -96,6 +97,8 @@ class PdfViewerActivity : AppCompatActivity() {
         } else {
             loadDocument(initialUri)
         }
+
+        UpdatePromptController.checkOncePerSession(this, store)
     }
 
     override fun onNewIntent(intent: Intent) {

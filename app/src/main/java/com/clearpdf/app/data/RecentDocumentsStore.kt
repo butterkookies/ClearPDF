@@ -149,10 +149,19 @@ class RecentDocumentsStore(context: Context) {
         prefs.edit().putBoolean(KEY_NIGHT_READING_MODE, enabled).apply()
     }
 
+    fun getSkippedUpdateTag(): String? {
+        return prefs.getString(KEY_SKIPPED_UPDATE_TAG, null)
+    }
+
+    fun setSkippedUpdateTag(tag: String) {
+        prefs.edit().putString(KEY_SKIPPED_UPDATE_TAG, tag).apply()
+    }
+
     companion object {
         private const val PREFS_NAME = "clear_pdf_prefs"
         private const val KEY_RECENTS = "recent_documents"
         private const val KEY_PROGRESS = "page_progress"
         private const val KEY_NIGHT_READING_MODE = "night_reading_mode"
+        private const val KEY_SKIPPED_UPDATE_TAG = "skipped_update_tag"
     }
 }

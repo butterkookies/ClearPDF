@@ -14,6 +14,7 @@ import com.clearpdf.app.R
 import com.clearpdf.app.data.RecentDocumentsStore
 import com.clearpdf.app.databinding.ActivityMainBinding
 import com.clearpdf.app.domain.RecentDocument
+import com.clearpdf.app.ui.common.UpdatePromptController
 import com.clearpdf.app.ui.viewer.PdfViewerActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -74,6 +75,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         applyWindowInsets()
+        UpdatePromptController.checkOncePerSession(this, store)
     }
 
     override fun onResume() {
