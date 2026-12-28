@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_surface">#121315</color>
+    <color name="bg_reader">#0B0C0E</color>
+    <color name="bg_card">#1B1D21</color>
+    <color name="text_primary">#F1F2F4</color>
+    <color name="text_secondary">#9CA1AA</color>
+    <color name="accent">#DCE2EA</color>
+    <color name="accent_on">#14171C</color>
+    <color name="hud_surface">#EB1B1E23</color>
+    <color name="hud_stroke">#26FFFFFF</color>
+    <color name="divider">#272A30</color>
+    <color name="icon_tint">#E4E7ED</color>
+    <color name="pdf_badge_bg">#2E2121</color>
+    <color name="pdf_badge_fg">#E07D75</color>
+    <color name="page_pill_bg">#272B32</color>
+    <color name="page_shadow_tint">#40000000</color>
+    <color name="scrubber_inactive">#3A3F47</color>
+    <color name="launcher_bg">#1B232E</color>
+</resources>
