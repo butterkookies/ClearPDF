@@ -3,6 +3,9 @@
 
     <!-- Used solely to check GitHub Releases for app updates (zero ads/tracking/storage permissions). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Used solely for direct in-app APK updates from GitHub Releases. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <application
         android:allowBackup="true"
@@ -97,6 +100,10 @@
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".ui.common.UpdateInstallReceiver"
+            android:exported="false" />
 
     </application>
 

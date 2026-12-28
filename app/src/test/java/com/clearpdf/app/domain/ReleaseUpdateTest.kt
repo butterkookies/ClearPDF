@@ -140,4 +140,21 @@ class ReleaseUpdateTest {
         assertFalse(GitHubReleaseParser.isUpdateAvailable("1.1.0", v120, skippedTag = "v1.2.0"))
         assertTrue(GitHubReleaseParser.isUpdateAvailable("1.1.0", v120, skippedTag = "v1.1.5"))
     }
+
+    @Test
+    fun isTrustedGitHubUrlAllowsSubdomainsAndRejectsSpoofs() {
+        assertTrue(GitHubReleaseParser.isTrustedGitHubUrl("https://github.com/butterkookies/ClearPDF"))
+        assertTrue(GitHubReleaseParser.isTrustedGitHubUrl("https://github-releases.githubusercontent.com/file.apk"))
+        assertTrue(GitHubReleaseParser.isTrustedGitHubUrl("https://release-assets.githubusercontent.com/file.apk"))
+        assertFalse(GitHubReleaseParser.isTrustedGitHubUrl("https://evilgithubusercontent.com/file.apk"))
+        assertFalse(GitHubReleaseParser.isTrustedGitHubUrl("https://github.com.evil.org/file.apk"))
+        assertFalse(GitHubReleaseParser.isTrustedGitHubUrl("http://github.com/file.apk"))
+    }
+
+    @Test
+    fun formatDownloadSizeFormatsCleanly() {
+        assertEquals("512 B", GitHubReleaseParser.formatDownloadSize(512L))
+        assertEquals("450 KB", GitHubReleaseParser.formatDownloadSize(450L * 1024L))
+        assertEquals("1.3 MB", GitHubReleaseParser.formatDownloadSize((1.3 * 1024 * 1024).toLong()))
+    }
 }

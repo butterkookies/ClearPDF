@@ -54,8 +54,20 @@
     <string name="just_now">Just now</string>
     <string name="update_available_title">Update available (%1$s)</string>
     <string name="update_current_version">Current version: %1$s</string>
+    <string name="update_now">Update now</string>
     <string name="update_download">Download APK</string>
     <string name="update_later">Later</string>
     <string name="update_skip">Skip version</string>
     <string name="update_open_failed">Could not open download link.</string>
+    <string name="update_downloading_title">Updating ClearPDF (%1$s)</string>
+    <string name="update_downloading_progress">Downloading… %1$d%% (%2$s / %3$s)</string>
+    <string name="update_downloading_indeterminate">Downloading… %1$s</string>
+    <string name="update_staging">Preparing update…</string>
+    <string name="update_installing">Installing update…</string>
+    <string name="update_download_failed">Download failed. You can try downloading in your browser instead.</string>
+    <string name="update_install_failed">Could not install update: %1$s</string>
+    <string name="update_open_in_browser">Open in browser</string>
+    <string name="update_permission_title">Allow direct updates</string>
+    <string name="update_permission_message">Enable \"Allow from this source\" once so ClearPDF can install updates directly without opening your browser.</string>
+    <string name="update_open_settings">Open settings</string>
 </resources>

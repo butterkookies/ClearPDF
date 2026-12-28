@@ -4,15 +4,16 @@ A minimal, offline-first, ad-free Android document viewer for **PDF**, **DOCX**,
 
 ## Why ClearPDF?
 - **Zero ads, zero tracking, zero storage permissions** — opens PDF, DOCX, and PPTX files via Android's Storage Access Framework (`OpenDocument`) and system intents (`ACTION_VIEW` & `ACTION_SEND`).
-- **Built-in update notifications** — silently checks GitHub Releases once per app launch (using `INTERNET` solely for HTTPS checks against `api.github.com`) and shows a clean popup when a newer release APK is available, with **Download APK**, **Later**, and **Skip version** options.
+- **Fast in-app updates** — silently checks GitHub Releases once per app launch and streams new APKs directly into Android's `PackageInstaller` with a live progress bar (plus a one-tap browser fallback).
+- **Lean APK packaging** — English-only resources, stripped unused metadata/Kotlin builtins, no `profileinstaller` bloat, and APK Signature Scheme v2 + v3 for faster downloads and installs.
 - **Lightweight APK** — uses Android's built-in `PdfRenderer` for PDFs and zero-dependency OOXML parsers (`ZipInputStream` + sandboxed offline `WebView`) for `.docx` and `.pptx` files.
 - **Fast, focused reading** — smooth scrolling, pinch/double-tap zoom, page/slide scrubber, jump-to-page/slide dialog, night reading mode, print, share, and automatic resume-from-last-page/slide.
 
 ## Install the APK
 - **Latest release**: https://github.com/butterkookies/ClearPDF/releases/latest
-- **Direct download (v1.2.0)**: https://github.com/butterkookies/ClearPDF/releases/download/v1.2.0/ClearPDF-v1.2.0.apk
+- **Direct download (v1.3.0)**: https://github.com/butterkookies/ClearPDF/releases/download/v1.3.0/ClearPDF-v1.3.0.apk
 
-1. Download **ClearPDF-v1.2.0.apk** onto your Android phone (Android 8.0 / API 26+).
+1. Download **ClearPDF-v1.3.0.apk** onto your Android phone (Android 8.0 / API 26+).
 2. Tap the APK to install (allow **Install unknown apps** if prompted).
 3. Open any downloaded PDF, DOCX, or PPTX and choose **ClearPDF** → **Always** (optional).
 

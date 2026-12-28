@@ -2,6 +2,7 @@ package com.clearpdf.app.domain
 
 import org.json.JSONObject
 import java.net.URI
+import java.util.Locale
 
 data class AppVersion(
     val major: Int,
@@ -54,12 +55,6 @@ data class ReleaseInfo(
 
 object GitHubReleaseParser {
     private const val MAX_NOTES_LENGTH = 600
-
-    private val TRUSTED_HOSTS = setOf(
-        "github.com",
-        "objects.githubusercontent.com",
-        "release-assets.githubusercontent.com"
-    )
 
     fun parseLatestRelease(json: String?): ReleaseInfo? {
         if (json.isNullOrBlank()) return null
@@ -114,9 +109,19 @@ object GitHubReleaseParser {
             val uri = URI(url)
             val scheme = uri.scheme?.lowercase() ?: return false
             val host = uri.host?.lowercase() ?: return false
-            scheme == "https" && host in TRUSTED_HOSTS
+            if (scheme != "https") return false
+            host == "github.com" || host.endsWith(".githubusercontent.com")
         } catch (_: Exception) {
             false
+        }
+    }
+
+    fun formatDownloadSize(bytes: Long): String {
+        val safe = bytes.coerceAtLeast(0L)
+        return when {
+            safe < 1024L -> "$safe B"
+            safe < 1024L * 1024L -> String.format(Locale.US, "%.0f KB", safe / 1024.0)
+            else -> String.format(Locale.US, "%.1f MB", safe / (1024.0 * 1024.0))
         }
     }
 
